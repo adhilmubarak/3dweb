@@ -1,0 +1,2822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merridew Wellness — Rituals for Body &amp; Mind | Made in Somerset</title>
+  <meta name="description" content="Small-batch daily supplements crafted slowly in Frome, Somerset. Calm, warm rituals for sleep, immunity, skin and daily balance." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream-bg: #F3EEE4;
+      --cream-2: #EAE1D2;
+      --red-type: #E1371C;
+      --magenta: #B3124A;
+      --ink: #2B1B14;
+      --muted: #85746A;
+      --footer-cream: #FBEADC;
+      --footer-peach: #FFD9BF;
+      --blob-color: #B8461B;
+      --ring-tint: #F5C3AF;
+
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-sans: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --header-h: 92px;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background: var(--cream-bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background: var(--cream-bg);
+      color: var(--ink);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    body.is-home {
+      overflow: hidden;
+      height: 100svh;
+    }
+
+    body.is-drawer-open {
+      overflow: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--red-type);
+      outline-offset: 3px;
+    }
+
+    /* ============================================================
+       HEADER & ANNOUNCEMENT BAR
+       ============================================================ */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+    }
+
+    .announcement-bar {
+      background: var(--ink);
+      color: var(--cream-bg);
+      text-align: center;
+      font-size: 11.5px;
+      letter-spacing: 0.03em;
+      padding: 7px 16px;
+      font-weight: 500;
+    }
+
+    .nav-bar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 12px clamp(16px, 3vw, 36px);
+      background: rgba(243, 238, 228, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(43, 27, 20, 0.08);
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 1.8vw, 26px);
+    }
+
+    .nav-link {
+      position: relative;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      padding: 4px 0;
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.5px;
+      background: var(--red-type);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.28s var(--ease-out-expo);
+    }
+
+    .nav-link:hover,
+    .nav-link[aria-current="true"] {
+      color: var(--red-type);
+    }
+
+    .nav-link:hover::after,
+    .nav-link[aria-current="true"]::after {
+      transform: scaleX(1);
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      justify-self: center;
+      padding: 2px 6px;
+    }
+
+    .brand-logo svg {
+      width: 20px;
+      height: 22px;
+      color: var(--red-type);
+      flex-shrink: 0;
+      transition: transform 0.35s var(--ease-out-expo);
+    }
+
+    .brand-logo:hover svg {
+      transform: rotate(-8deg) scale(1.06);
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid rgba(43, 27, 20, 0.18);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--red-type);
+      color: var(--red-type);
+    }
+
+    .icon-btn svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .bag-pill {
+      height: 32px;
+      border-radius: 999px;
+      background: var(--red-type);
+      color: #fff;
+      padding: 0 6px 0 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .bag-pill:hover {
+      background: #c82c13;
+    }
+
+    .bag-count {
+      min-width: 22px;
+      height: 22px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--red-type);
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transform-origin: center;
+    }
+
+    .bag-count.bump {
+      animation: bagBump 0.42s var(--ease-out-expo);
+    }
+
+    @keyframes bagBump {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.38); }
+      100% { transform: scale(1); }
+    }
+
+    .mobile-burger {
+      display: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid rgba(43, 27, 20, 0.22);
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Mobile Full-Screen Magenta Menu */
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: var(--magenta);
+      color: var(--footer-cream);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px 24px 36px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-16px);
+      transition: opacity 0.35s ease, transform 0.4s var(--ease-out-expo);
+    }
+
+    .mobile-menu.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .mobile-menu-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mobile-menu-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid rgba(251, 234, 220, 0.4);
+      color: var(--footer-cream);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .mobile-menu-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: auto 0;
+    }
+
+    .mobile-menu-link {
+      font-family: var(--font-serif);
+      font-size: clamp(2.4rem, 11vw, 3.8rem);
+      line-height: 1.04;
+      color: var(--footer-cream);
+      text-align: left;
+      transition: color 0.2s ease, transform 0.25s ease;
+    }
+
+    .mobile-menu-link:hover {
+      color: var(--footer-peach);
+      transform: translateX(8px);
+    }
+
+    .mobile-menu-foot {
+      font-size: 13px;
+      color: var(--footer-peach);
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid rgba(251, 234, 220, 0.22);
+      padding-top: 16px;
+    }
+
+    /* ============================================================
+       HOME HERO (ARC CAROUSEL)
+       ============================================================ */
+    .home-hero {
+      position: fixed;
+      inset: 0;
+      height: 100svh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      user-select: none;
+      touch-action: pan-y;
+      transition: opacity 0.45s ease;
+    }
+
+    .home-hero.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    /* Hero Rounded Trapezoid Blob */
+    .hero-blob-wrap {
+      position: absolute;
+      bottom: -2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: clamp(320px, 56vw, 840px);
+      height: 41.5svh;
+      z-index: 4;
+      pointer-events: none;
+      transition: transform 0.72s var(--ease-in-out), opacity 0.55s ease;
+    }
+
+    .home-hero.is-opening .hero-blob-wrap {
+      transform: translate(-50%, 115%);
+      opacity: 0;
+    }
+
+    .hero-blob-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    #heroBlobShape {
+      fill: var(--blob-color);
+      transition: fill 0.65s ease;
+    }
+
+    /* Rotating Text Ring inside Blob */
+    .ring-text-wrap {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      width: clamp(230px, 28vw, 390px);
+      height: clamp(230px, 28vw, 390px);
+      transform: translate(-50%, -44%);
+      pointer-events: none;
+    }
+
+    .ring-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      transform-origin: center center;
+      will-change: transform;
+    }
+
+    .ring-svg text {
+      font-family: var(--font-serif);
+      font-size: 13.8px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      fill: var(--ring-tint);
+      transition: fill 0.65s ease;
+    }
+
+    /* Giant Wheel Jar Stage */
+    .wheel-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 12;
+      pointer-events: auto;
+      cursor: grab;
+    }
+
+    .wheel-stage.is-dragging {
+      cursor: grabbing;
+    }
+
+    .wheel-jar {
+      position: absolute;
+      left: 50%;
+      top: 52svh;
+      width: clamp(190px, 23vw, 315px);
+      aspect-ratio: 3 / 4;
+      margin-left: calc(clamp(190px, 23vw, 315px) / -2);
+      margin-top: calc(clamp(190px, 23vw, 315px) * -4 / 6);
+      transform-origin: center 75%;
+      will-change: transform, opacity;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .wheel-jar img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+      filter: drop-shadow(0 24px 28px rgba(43, 27, 20, 0.16));
+      transition: filter 0.35s ease;
+    }
+
+    .wheel-jar.is-center {
+      cursor: none;
+    }
+
+    .wheel-jar.is-center img {
+      filter: drop-shadow(0 30px 34px rgba(43, 27, 20, 0.22));
+    }
+
+    /* Home UI Bottom Overlay */
+    .hero-bottom-meta {
+      position: relative;
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: clamp(18px, 3vh, 30px);
+      pointer-events: none;
+      transition: opacity 0.4s ease, transform 0.5s ease;
+    }
+
+    .home-hero.is-opening .hero-bottom-meta {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+
+    .hero-active-readout {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      pointer-events: auto;
+    }
+
+    .circle-nav-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: var(--red-type);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+      box-shadow: 0 4px 12px rgba(43, 27, 20, 0.18);
+    }
+
+    .circle-nav-btn:hover {
+      transform: scale(1.07);
+      background: #c82c13;
+    }
+
+    .hero-product-pill {
+      height: 32px;
+      padding: 0 15px;
+      border-radius: 999px;
+      background: rgba(243, 238, 228, 0.92);
+      border: 1px solid rgba(43, 27, 20, 0.16);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      backdrop-filter: blur(8px);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .hero-product-pill:hover {
+      border-color: var(--red-type);
+    }
+
+    .hero-product-pill .serif-italic {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 15px;
+      color: var(--red-type);
+    }
+
+    .hero-hint {
+      font-size: 12px;
+      letter-spacing: 0.02em;
+      color: rgba(251, 234, 220, 0.92);
+      text-shadow: 0 1px 2px rgba(43, 27, 20, 0.18);
+    }
+
+    /* ============================================================
+       CUSTOM CURSOR PILL
+       ============================================================ */
+    .cursor-pill {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 120;
+      pointer-events: none;
+      height: 32px;
+      padding: 0 14px 0 11px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid rgba(43, 27, 20, 0.12);
+      box-shadow: 0 10px 26px rgba(43, 27, 20, 0.16);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      opacity: 0;
+      transform: translate3d(-100px, -100px, 0) scale(0.85);
+      transition: opacity 0.22s ease;
+      will-change: transform, opacity;
+    }
+
+    .cursor-pill.is-visible {
+      opacity: 1;
+    }
+
+    .cursor-pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--red-type);
+      flex-shrink: 0;
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      .cursor-pill {
+        display: none !important;
+      }
+      .wheel-jar.is-center {
+        cursor: pointer;
+      }
+    }
+
+    /* ============================================================
+       PRODUCT PAGE VIEW
+       ============================================================ */
+    .product-view {
+      display: none;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .product-view.is-active {
+      display: block;
+      opacity: 1;
+    }
+
+    /* Sticky 230vh Product Hero */
+    .product-hero {
+      position: relative;
+      height: 230vh;
+      background: var(--cream-bg);
+    }
+
+    .product-hero-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: calc(var(--header-h) + 12px) clamp(16px, 4vw, 48px) 32px;
+    }
+
+    .back-rituals-btn {
+      position: absolute;
+      top: calc(var(--header-h) + 14px);
+      left: clamp(16px, 3vw, 36px);
+      z-index: 20;
+      height: 32px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(43, 27, 20, 0.22);
+      background: rgba(243, 238, 228, 0.78);
+      backdrop-filter: blur(8px);
+      font-size: 12.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .back-rituals-btn:hover {
+      border-color: var(--red-type);
+      color: var(--red-type);
+      transform: translateX(-2px);
+    }
+
+    .product-title-stack {
+      position: relative;
+      z-index: 6;
+      text-align: center;
+      margin-top: -8vh;
+      width: 100%;
+      pointer-events: none;
+    }
+
+    .title-mask {
+      overflow: hidden;
+      display: block;
+    }
+
+    .title-line {
+      display: block;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      color: var(--red-type);
+      text-transform: uppercase;
+      font-size: clamp(3.3rem, 11vw, 11.2rem);
+      line-height: 0.9;
+      letter-spacing: -0.02em;
+      transform: translateY(108%);
+      transition: transform 0.85s var(--ease-out-expo);
+      will-change: transform;
+    }
+
+    .title-line.is-italic {
+      font-style: italic;
+    }
+
+    .product-title-stack.is-revealed .title-line-1 {
+      transform: translateY(0);
+      transition-delay: 0ms;
+    }
+
+    .product-title-stack.is-revealed .title-line-2 {
+      transform: translateY(0);
+      transition-delay: 90ms;
+    }
+
+    .product-hero-jar-slot {
+      position: absolute;
+      left: 50%;
+      bottom: -8vh;
+      width: clamp(230px, 28vw, 380px);
+      aspect-ratio: 3 / 4;
+      transform: translate3d(-50%, 0, 0);
+      z-index: 12;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .product-hero-jar-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 32px 42px rgba(43, 27, 20, 0.22));
+      opacity: 0;
+    }
+
+    .product-hero-jar-slot.is-settled img {
+      opacity: 1;
+    }
+
+    .hero-meta-corner {
+      position: absolute;
+      bottom: clamp(22px, 3.5vh, 36px);
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 13px;
+    }
+
+    .hero-meta-corner.left {
+      left: clamp(16px, 3vw, 36px);
+      text-align: left;
+    }
+
+    .hero-meta-corner.right {
+      right: clamp(16px, 3vw, 36px);
+      text-align: right;
+    }
+
+    .meta-kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .meta-value {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    /* Product Details 3-Column Section */
+    .product-details {
+      padding: clamp(56px, 9vh, 96px) clamp(16px, 4vw, 48px);
+      border-top: 1px solid rgba(43, 27, 20, 0.1);
+      max-width: 1380px;
+      margin: 0 auto;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 1fr;
+      gap: clamp(28px, 4vw, 64px);
+      align-items: start;
+    }
+
+    .detail-heading {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--red-type);
+      font-size: clamp(1.7rem, 2.5vw, 2.3rem);
+      line-height: 1.05;
+      margin-bottom: 16px;
+    }
+
+    .detail-copy {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--ink);
+      max-width: 44ch;
+    }
+
+    .detail-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .detail-list li {
+      font-size: 14px;
+      line-height: 1.5;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(43, 27, 20, 0.09);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .detail-list li span:last-child {
+      color: var(--muted);
+      white-space: nowrap;
+      font-size: 13px;
+    }
+
+    .purchase-row {
+      margin-top: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .product-price {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .btn-red-pill {
+      height: 36px;
+      padding: 0 20px;
+      border-radius: 999px;
+      background: var(--red-type);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-red-pill:hover {
+      background: #c82c13;
+      transform: translateY(-1px);
+    }
+
+    .btn-sub-pill {
+      height: 36px;
+      padding: 0 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(43, 27, 20, 0.22);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-sub-pill.is-selected {
+      background: var(--cream-2);
+      border-color: var(--ink);
+    }
+
+    /* Lifestyle 3-Image Gallery */
+    .lifestyle-gallery {
+      padding: 12px clamp(16px, 3vw, 36px) clamp(56px, 8vh, 88px);
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 0.78fr;
+      gap: 12px;
+      height: 56vh;
+      min-height: 320px;
+      max-height: 580px;
+    }
+
+    .gallery-frame {
+      overflow: hidden;
+      border-radius: 8px;
+      background: var(--cream-2);
+      height: 100%;
+    }
+
+    .gallery-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s var(--ease-out-expo);
+    }
+
+    .gallery-frame:hover img {
+      transform: scale(1.03);
+    }
+
+    /* The Other Rituals */
+    .other-rituals {
+      padding: clamp(32px, 6vh, 64px) clamp(16px, 3vw, 36px) clamp(72px, 10vh, 110px);
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .others-heading {
+      margin-bottom: clamp(28px, 4.5vh, 48px);
+    }
+
+    .others-heading .title-line {
+      font-size: clamp(3rem, 8.6vw, 8.4rem);
+      line-height: 0.9;
+    }
+
+    .others-heading.is-revealed .title-line-1 {
+      transform: translateY(0);
+      transition-delay: 0ms;
+    }
+
+    .others-heading.is-revealed .title-line-2 {
+      transform: translateY(0);
+      transition-delay: 90ms;
+    }
+
+    .others-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .ritual-card {
+      border-radius: 10px;
+      padding: 26px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      min-height: 330px;
+      position: relative;
+      cursor: none;
+      transition: transform 0.35s var(--ease-out-expo);
+    }
+
+    .ritual-card-img-wrap {
+      width: 72%;
+      aspect-ratio: 3 / 4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: auto 0 14px;
+      transition: transform 0.42s var(--ease-out-expo);
+    }
+
+    .ritual-card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 16px 18px rgba(43, 27, 20, 0.14));
+    }
+
+    .ritual-card:hover .ritual-card-img-wrap {
+      transform: translateY(-10px) rotate(-7deg);
+    }
+
+    .ritual-card-caption {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      border-top: 1px solid rgba(43, 27, 20, 0.1);
+      padding-top: 12px;
+    }
+
+    .ritual-card-name {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: var(--ink);
+      line-height: 1.05;
+      text-align: left;
+    }
+
+    .ritual-card-sub {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .ritual-card-price {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      .ritual-card {
+        cursor: pointer;
+      }
+    }
+
+    /* ============================================================
+       MAGENTA FOOTER
+       ============================================================ */
+    .site-footer {
+      background: var(--magenta);
+      color: var(--footer-cream);
+      padding: clamp(48px, 8vh, 88px) clamp(16px, 3vw, 36px) 28px;
+    }
+
+    .footer-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .footer-wordmark-block {
+      text-align: center;
+      padding-bottom: clamp(40px, 7vh, 72px);
+      border-bottom: 1px solid rgba(251, 234, 220, 0.2);
+      margin-bottom: clamp(32px, 5vh, 56px);
+    }
+
+    .footer-giant-title {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(3.6rem, 13.5vw, 13rem);
+      line-height: 0.85;
+      letter-spacing: -0.02em;
+      color: var(--footer-cream);
+      text-transform: uppercase;
+    }
+
+    .footer-giant-sub {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(2.2rem, 6vw, 5.2rem);
+      line-height: 0.95;
+      color: var(--footer-peach);
+      margin-top: 6px;
+    }
+
+    .footer-columns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr) 1.4fr;
+      gap: clamp(24px, 3.5vw, 48px);
+      margin-bottom: 48px;
+    }
+
+    .footer-col-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--footer-peach);
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    .footer-col-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--footer-cream);
+    }
+
+    .footer-col-list a:hover,
+    .footer-col-list button:hover {
+      color: var(--footer-peach);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .newsletter-input {
+      flex: 1;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid rgba(251, 234, 220, 0.45);
+      background: rgba(251, 234, 220, 0.1);
+      color: var(--footer-cream);
+      padding: 0 16px;
+      font: inherit;
+      font-size: 13px;
+    }
+
+    .newsletter-input::placeholder {
+      color: rgba(251, 234, 220, 0.68);
+    }
+
+    .newsletter-btn {
+      height: 36px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: var(--footer-cream);
+      color: var(--magenta);
+      font-size: 13px;
+      font-weight: 600;
+      transition: background-color 0.2s ease;
+    }
+
+    .newsletter-btn:hover {
+      background: var(--footer-peach);
+    }
+
+    .newsletter-status {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--footer-peach);
+      min-height: 18px;
+    }
+
+    .footer-base {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px 24px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(251, 234, 220, 0.2);
+      font-size: 12px;
+      color: rgba(251, 234, 220, 0.78);
+    }
+
+    /* ============================================================
+       SLIDE-OVER DRAWERS (BAG, SEARCH, STORY, ACCOUNT)
+       ============================================================ */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(43, 27, 20, 0.36);
+      backdrop-filter: blur(3px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .side-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(430px, 100vw);
+      z-index: 95;
+      background: var(--cream-bg);
+      color: var(--ink);
+      box-shadow: -16px 0 44px rgba(43, 27, 20, 0.16);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.38s var(--ease-out-expo);
+    }
+
+    .side-drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      padding: 20px 24px;
+      border-bottom: 1px solid rgba(43, 27, 20, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-title {
+      font-family: var(--font-serif);
+      font-size: 1.7rem;
+      color: var(--red-type);
+      line-height: 1;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 24px;
+    }
+
+    .drawer-foot {
+      padding: 18px 24px 24px;
+      border-top: 1px solid rgba(43, 27, 20, 0.1);
+      background: var(--cream-2);
+    }
+
+    .bag-item {
+      display: grid;
+      grid-template-columns: 58px 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(43, 27, 20, 0.08);
+    }
+
+    .bag-item-thumb {
+      width: 58px;
+      height: 74px;
+      border-radius: 8px;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bag-item-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid rgba(43, 27, 20, 0.2);
+      border-radius: 999px;
+      height: 28px;
+      padding: 0 4px;
+      gap: 8px;
+      font-size: 12px;
+      margin-top: 6px;
+    }
+
+    .qty-stepper button {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid rgba(43, 27, 20, 0.22);
+      background: #fff;
+      padding: 0 16px;
+      font: inherit;
+      margin-bottom: 16px;
+    }
+
+    .search-result-row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 48px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      text-align: left;
+      padding: 10px 8px;
+      border-radius: 8px;
+      transition: background-color 0.2s ease;
+    }
+
+    .search-result-row:hover {
+      background: var(--cream-2);
+    }
+
+    .search-result-row img {
+      width: 48px;
+      height: 58px;
+      object-fit: contain;
+    }
+
+    /* Flying Clone Layer */
+    .fly-clone {
+      position: fixed;
+      z-index: 110;
+      pointer-events: none;
+      will-change: transform, left, top, width, height;
+    }
+
+    .fly-clone img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 28px 34px rgba(43, 27, 20, 0.22));
+    }
+
+    /* ============================================================
+       RESPONSIVE BREAKPOINTS
+       ============================================================ */
+    @media (max-width: 960px) {
+      .nav-left {
+        display: none;
+      }
+      .mobile-burger {
+        display: inline-flex;
+      }
+      .hero-blob-wrap {
+        width: 90vw;
+        height: 38svh;
+      }
+      .ring-text-wrap {
+        width: 255px;
+        height: 255px;
+      }
+      .details-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        height: auto;
+        max-height: none;
+      }
+      .gallery-frame {
+        aspect-ratio: 4 / 3;
+      }
+      .others-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .footer-columns {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .others-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-columns {
+        grid-template-columns: 1fr;
+      }
+      .product-hero-jar-slot {
+        width: 68vw;
+        bottom: -4vh;
+      }
+      .hero-meta-corner {
+        bottom: 14px;
+      }
+      .icon-btn[data-hide-mobile="true"] {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="is-home">
+
+  <!-- HEADER -->
+  <header class="site-header" id="siteHeader">
+    <div class="announcement-bar">
+      Free delivery over &#8377;3,000. Subscribe and save 15%
+    </div>
+    <nav class="nav-bar" aria-label="Primary navigation">
+      <div class="nav-left">
+        <button class="nav-link" data-nav="shop-all">Shop all</button>
+        <button class="nav-link" data-nav="sleep-calm">Sleep &amp; calm</button>
+        <button class="nav-link" data-nav="immunity">Immunity</button>
+        <button class="nav-link" data-nav="beauty">Beauty</button>
+        <button class="nav-link" data-nav="our-story">Our story</button>
+      </div>
+
+      <button class="mobile-burger" id="mobileBurgerBtn" aria-label="Open menu" aria-expanded="false">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M2 4.5h12M2 8h12M2 11.5h12" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <button class="brand-logo" id="logoHomeBtn" aria-label="Merridew Wellness home">
+        <svg viewBox="0 0 24 26" fill="none" aria-hidden="true">
+          <path d="M12 24C12 16 12 8 12 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M12 16C7.5 15.5 4.5 12.5 5 9C8.8 9.2 11.5 12 12 16Z" fill="currentColor"/>
+          <path d="M12 12.5C16.5 12 19.5 9 19 5.5C15.2 5.7 12.5 8.5 12 12.5Z" fill="currentColor"/>
+          <path d="M12 8.5C9 7.5 7.2 5 7.8 2.2C10.5 2.8 12 5.2 12 8.5Z" fill="currentColor" opacity="0.82"/>
+        </svg>
+        <span class="brand-wordmark">Merridew</span>
+      </button>
+
+      <div class="nav-right">
+        <button class="icon-btn" id="searchOpenBtn" aria-label="Search rituals">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="8.8" cy="8.8" r="5.3"/>
+            <path d="M12.8 12.8L16.8 16.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="accountOpenBtn" data-hide-mobile="true" aria-label="Account">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="10" cy="6.8" r="3.2"/>
+            <path d="M4.2 16.6C4.9 13.6 7.2 12 10 12C12.8 12 15.1 13.6 15.8 16.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button class="bag-pill" id="bagOpenBtn" aria-label="Shopping bag">
+          <span>Bag</span>
+          <span class="bag-count" id="bagCountBubble">0</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MOBILE FULLSCREEN MAGENTA MENU -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu-top">
+      <span class="brand-wordmark" style="color: var(--footer-cream);">Merridew</span>
+      <button class="mobile-menu-close" id="mobileCloseBtn" aria-label="Close menu">&times;</button>
+    </div>
+    <div class="mobile-menu-links">
+      <button class="mobile-menu-link" data-nav="shop-all">Shop all</button>
+      <button class="mobile-menu-link" data-nav="sleep-calm">Sleep &amp; calm</button>
+      <button class="mobile-menu-link" data-nav="immunity">Immunity</button>
+      <button class="mobile-menu-link" data-nav="beauty">Beauty</button>
+      <button class="mobile-menu-link" data-nav="our-story">Our story</button>
+    </div>
+    <div class="mobile-menu-foot">
+      <span>Frome, Somerset</span>
+      <span>Free delivery over &#8377;3,000</span>
+    </div>
+  </div>
+
+  <!-- HOME ARC CAROUSEL HERO -->
+  <main class="home-hero" id="homeHero" aria-label="Daily supplement rituals carousel">
+    <!-- Giant Invisible Wheel Stage -->
+    <div class="wheel-stage" id="wheelStage" role="region" aria-roledescription="carousel" aria-label="Merridew supplement jars"></div>
+
+    <!-- Rounded Trapezoid Blob + Rotating Text Ring -->
+    <div class="hero-blob-wrap" aria-hidden="true">
+      <svg class="hero-blob-svg" viewBox="0 0 800 420" preserveAspectRatio="none">
+        <path id="heroBlobShape" d="M 105,68 C 114,22 154,6 220,6 L 580,6 C 646,6 686,22 695,68 L 792,420 L 8,420 Z" />
+      </svg>
+      <div class="ring-text-wrap">
+        <svg class="ring-svg" id="ringTextSvg" viewBox="0 0 300 300">
+          <defs>
+            <path id="ringCirclePath" d="M 150, 150 m -98, 0 a 98,98 0 1,1 196,0 a 98,98 0 1,1 -196,0" />
+          </defs>
+          <text>
+            <textPath href="#ringCirclePath" startOffset="0%" textLength="602" lengthAdjust="spacing">
+              Made slowly in Somerset &middot; Rituals for body and mind &middot;&nbsp;
+            </textPath>
+          </text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Bottom Controls & Hint -->
+    <div class="hero-bottom-meta">
+      <div class="hero-active-readout">
+        <button class="circle-nav-btn" id="wheelPrevBtn" aria-label="Previous jar">&larr;</button>
+        <button class="hero-product-pill" id="heroOpenPill">
+          <span id="heroActiveName">Citrus Bright</span>
+          <span class="serif-italic" id="heroActiveSub">Vitamin C + Zinc</span>
+        </button>
+        <button class="circle-nav-btn" id="wheelNextBtn" aria-label="Next jar">&rarr;</button>
+      </div>
+      <p class="hero-hint">Drag to browse, tap a jar to open</p>
+    </div>
+  </main>
+
+  <!-- PRODUCT DETAIL PAGE VIEW -->
+  <section class="product-view" id="productView" aria-hidden="true">
+    <!-- 230vh Sticky Product Hero -->
+    <div class="product-hero" id="productHero">
+      <div class="product-hero-sticky">
+        <button class="back-rituals-btn" id="backHomeBtn">&larr; All rituals</button>
+
+        <div class="product-title-stack" id="productTitleStack">
+          <h1>
+            <span class="title-mask"><span class="title-line title-line-1" id="prodTitleLine1">CITRUS BRIGHT</span></span>
+            <span class="title-mask"><span class="title-line title-line-2 is-italic" id="prodTitleLine2">VITAMIN C + ZINC</span></span>
+          </h1>
+        </div>
+
+        <div class="product-hero-jar-slot" id="productHeroJarSlot">
+          <img id="productHeroJarImg" src="" alt="" />
+        </div>
+
+        <div class="hero-meta-corner left">
+          <span class="meta-kicker">Size</span>
+          <span class="meta-value" id="prodMetaSize">60 gummies</span>
+        </div>
+        <div class="hero-meta-corner right">
+          <span class="meta-kicker">Made in</span>
+          <span class="meta-value">Frome, Somerset</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Three-Column Product Details -->
+    <div class="product-details">
+      <div class="details-grid">
+        <div>
+          <h2 class="detail-heading">What it does</h2>
+          <p class="detail-copy" id="prodWhatItDoes"></p>
+          <div class="purchase-row">
+            <span class="product-price" id="prodPrice">&#8377;2,400</span>
+            <button class="btn-sub-pill is-selected" id="optOnceBtn" type="button">One-time</button>
+            <button class="btn-sub-pill" id="optSubBtn" type="button">Subscribe &minus;15%</button>
+            <button class="btn-red-pill" id="addToBagBtn" type="button">Add to bag</button>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="detail-heading">How to take it</h2>
+          <p class="detail-copy" id="prodHowToTake"></p>
+        </div>
+
+        <div>
+          <h2 class="detail-heading">What&rsquo;s inside</h2>
+          <ul class="detail-list" id="prodWhatsInside"></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3-Image Lifestyle Gallery (1.25fr / 1fr / 0.78fr) -->
+    <div class="lifestyle-gallery">
+      <div class="gallery-grid" id="lifestyleGallery"></div>
+    </div>
+
+    <!-- The Other Rituals -->
+    <div class="other-rituals">
+      <div class="others-heading" id="othersHeading">
+        <h2>
+          <span class="title-mask"><span class="title-line title-line-1">THE OTHER</span></span>
+          <span class="title-mask"><span class="title-line title-line-2 is-italic">RITUALS</span></span>
+        </h2>
+      </div>
+      <div class="others-grid" id="othersGrid"></div>
+    </div>
+
+    <!-- Magenta Footer -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-wordmark-block">
+          <div class="footer-giant-title">MERRIDEW</div>
+          <div class="footer-giant-sub">Wellness</div>
+        </div>
+
+        <div class="footer-columns">
+          <div>
+            <h3 class="footer-col-title">Visit</h3>
+            <ul class="footer-col-list">
+              <li>14 Catherine Hill</li>
+              <li>Frome, Somerset BA11 1BZ</li>
+              <li>Tue&ndash;Sat, 9:30am &ndash; 5:30pm</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-col-title">Explore</h3>
+            <ul class="footer-col-list">
+              <li><button type="button" data-nav="shop-all">All eight rituals</button></li>
+              <li><button type="button" data-nav="sleep-calm">Sleep &amp; calm</button></li>
+              <li><button type="button" data-nav="immunity">Immunity</button></li>
+              <li><button type="button" data-nav="beauty">Beauty</button></li>
+              <li><button type="button" data-nav="our-story">Our Somerset story</button></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-col-title">Say hello</h3>
+            <ul class="footer-col-list">
+              <li><a href="mailto:hello@merridewwellness.co.uk">hello@merridewwellness.co.uk</a></li>
+              <li>@merridewwellness</li>
+              <li>Trade &amp; stockists</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-col-title">Newsletter</h3>
+            <p style="font-size: 13.5px; color: var(--footer-cream); max-width: 34ch;">
+              Seasonal notes from our Frome apothecary, quiet restocks and 10% off your first jar.
+            </p>
+            <form class="newsletter-form" id="newsletterForm">
+              <input class="newsletter-input" id="newsletterEmail" type="email" placeholder="you@example.com" required aria-label="Email address" />
+              <button class="newsletter-btn" type="submit">Join</button>
+            </form>
+            <p class="newsletter-status" id="newsletterStatus" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="footer-base">
+          <span>&copy; 2026 Merridew Wellness Ltd &middot; Made slowly in Frome, Somerset, UK.</span>
+          <span>Food supplements should not replace a varied, balanced diet and healthy lifestyle.</span>
+        </div>
+      </div>
+    </footer>
+  </section>
+
+  <!-- CUSTOM CURSOR PILL -->
+  <div class="cursor-pill" id="cursorPill" aria-hidden="true">
+    <span class="cursor-pill-dot"></span>
+    <span>Discover product</span>
+  </div>
+
+  <!-- SLIDE-OVER DRAWER BACKDROP & DRAWER -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="side-drawer" id="sideDrawer" aria-hidden="true" aria-label="Panel">
+    <div class="drawer-head">
+      <h2 class="drawer-title" id="drawerTitle">Your Bag</h2>
+      <button class="icon-btn" id="drawerCloseBtn" aria-label="Close panel">&times;</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-foot" id="drawerFoot" style="display: none;"></div>
+  </aside>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const formatINR = (amount) => `&#8377;${Math.round(amount).toLocaleString('en-IN')}`;
+
+      const PRODUCTS = [
+        {
+          id: 'deep-rest',
+          name: 'Deep Rest',
+          subtitle: 'Magnesium Glycinate',
+          size: '60 capsules',
+          category: 'sleep-calm',
+          price: 2600,
+          blobColor: '#A27FD6',
+          ringTint: '#E4D6F8',
+          cardTint: '#ECE4F7',
+          img: 'assets/jars/deep-rest.png',
+          whatItDoes: 'Gentle, highly absorbable magnesium bisglycinate paired with Somerset lemon balm to quiet restless evenings and ease tired muscles into deeper, unhurried sleep without morning grogginess.',
+          howToTake: 'Take two lilac capsules with a warm glass of water or chamomile tea forty minutes before bed. Best kept beside your bedside carafe as part of an unhurried evening wind-down.',
+          ingredients: [
+            ['Magnesium (as Bisglycinate)', '300 mg'],
+            ['Organic Lemon Balm Leaf', '120 mg'],
+            ['L-Theanine (Green Tea)', '100 mg'],
+            ['Montmorency Tart Cherry', '80 mg']
+          ]
+        },
+        {
+          id: 'citrus-bright',
+          name: 'Citrus Bright',
+          subtitle: 'Vitamin C + Zinc',
+          size: '60 gummies',
+          category: 'immunity',
+          price: 2400,
+          blobColor: '#B8461B',
+          ringTint: '#F5C3AF',
+          cardTint: '#F5E3DA',
+          img: 'assets/jars/citrus-bright.png',
+          whatItDoes: 'Sun-ripened blood orange and acerola cherry blended with chelated zinc to support natural immune resilience, bright skin collagen synthesis, and steady everyday energy.',
+          howToTake: 'Chew two tangerine gummies after breakfast. Made with fruit pectin rather than gelatine and lightly dusted in citrus peel so they taste like a marmalade pantry treat.',
+          ingredients: [
+            ['Vitamin C (Acerola & Ascorbic)', '250 mg'],
+            ['Zinc Citrate', '10 mg'],
+            ['Bioflavonoids (Seville Orange)', '40 mg'],
+            ['Sea Buckthorn Berry', '35 mg']
+          ]
+        },
+        {
+          id: 'rose-glow',
+          name: 'Rose Glow',
+          subtitle: 'Marine Collagen',
+          size: '300 g powder',
+          category: 'beauty',
+          price: 3400,
+          blobColor: '#D9446C',
+          ringTint: '#FAD0DC',
+          cardTint: '#F7E4EA',
+          img: 'assets/jars/rose-glow.png',
+          whatItDoes: 'Fine, cold-filtered wild marine collagen peptides infused with crushed damask rose petals and hyaluronic acid to replenish skin elasticity, bounce, and natural hydration from within.',
+          howToTake: 'Stir one rounded teaspoon into morning oat milk, herbal tea, or strained Greek yoghurt. Dissolves cleanly in warm or cold drinks with a whisper of rosewater.',
+          ingredients: [
+            ['Type I Marine Collagen Peptides', '5,000 mg'],
+            ['Hyaluronic Acid (Low MW)', '100 mg'],
+            ['Damask Rose Petal Powder', '150 mg'],
+            ['Natural Vitamin C (Rosehip)', '80 mg']
+          ]
+        },
+        {
+          id: 'calm-root',
+          name: 'Calm Root',
+          subtitle: 'Ashwagandha KSM-66',
+          size: '60 capsules',
+          category: 'sleep-calm',
+          price: 2800,
+          blobColor: '#D49A5B',
+          ringTint: '#F7E3CC',
+          cardTint: '#F2E7D8',
+          img: 'assets/jars/calm-root.png',
+          whatItDoes: 'Full-spectrum root-only KSM-66 ashwagandha and reishi mushroom extract crafted to steady frayed nerves, soften midday cortisol spikes, and restore grounded focus.',
+          howToTake: 'Take two capsules with lunch or whenever the afternoon begins to rush. Consistent daily use over three to four weeks builds calm resilience.',
+          ingredients: [
+            ['KSM-66 Ashwagandha Root', '600 mg'],
+            ['Fruiting Body Reishi Extract', '150 mg'],
+            ['Vitamin B5 (Pantothenic Acid)', '18 mg'],
+            ['Oat Straw Herb Extract', '90 mg']
+          ]
+        },
+        {
+          id: 'green-ritual',
+          name: 'Green Ritual',
+          subtitle: 'Daily Greens + Matcha',
+          size: '250 g powder',
+          category: 'immunity',
+          price: 3200,
+          blobColor: '#8DB236',
+          ringTint: '#E2F0BE',
+          cardTint: '#E8EEDB',
+          img: 'assets/jars/green-ritual.png',
+          whatItDoes: 'Stone-ground Uji ceremonial matcha, Somerset nettle leaf, spirulina, and prebiotic chicory inulin for clear morning alertness, easy digestion, and mineral nourishment.',
+          howToTake: 'Whisk one level scoop into cool filtered water, apple juice, or steamed almond milk before midday. Smooth, grassy, and naturally free from bitterness.',
+          ingredients: [
+            ['Ceremonial Uji Matcha', '1,200 mg'],
+            ['Organic Spirulina & Chlorella', '1,800 mg'],
+            ['Somerset Stinging Nettle', '600 mg'],
+            ['Chicory Root Prebiotic Fibre', '1,500 mg']
+          ]
+        },
+        {
+          id: 'berry-shield',
+          name: 'Berry Shield',
+          subtitle: 'Black Elderberry',
+          size: '60 gummies',
+          category: 'immunity',
+          price: 2500,
+          blobColor: '#6D80D6',
+          ringTint: '#D8DFFA',
+          cardTint: '#E4E8F6',
+          img: 'assets/jars/berry-shield.png',
+          whatItDoes: 'Concentrated hedgerow black elderberry and bilberry anthocyanins balanced with vitamin D3 to keep winter defences steady through damp Somerset mornings and busy weeks.',
+          howToTake: 'Enjoy two deep-purple berry gummies daily with food. Ideal through autumn and winter or whenever travel calls for extra seasonal care.',
+          ingredients: [
+            ['Black Elderberry Extract (15:1)', '300 mg'],
+            ['Wild Bilberry Anthocyanins', '60 mg'],
+            ['Lichen Vegan Vitamin D3', '1,000 IU'],
+            ['Selenium (Yeast-Free)', '55 mcg']
+          ]
+        },
+        {
+          id: 'golden-hour',
+          name: 'Golden Hour',
+          subtitle: 'Turmeric + Black Pepper',
+          size: '60 capsules',
+          category: 'beauty',
+          price: 2700,
+          blobColor: '#B0780C',
+          ringTint: '#F5DEA8',
+          cardTint: '#F2E9D4',
+          img: 'assets/jars/golden-hour.png',
+          whatItDoes: 'High-curcuminoid organic turmeric root paired with freshly cracked Tellicherry black pepper and ginger to comfort stiff joints and warm post-walk recovery.',
+          howToTake: 'Take two golden capsules with a meal containing healthy fats—such as olive oil, avocado, or buttered sourdough—for fullest absorption.',
+          ingredients: [
+            ['Organic Turmeric Curcuminoids', '500 mg'],
+            ['Ginger Rhizome Extract', '120 mg'],
+            ['Tellicherry Piperine (95%)', '5 mg'],
+            ['Boswellia Serrata Resin', '80 mg']
+          ]
+        },
+        {
+          id: 'sea-mineral',
+          name: 'Sea Mineral',
+          subtitle: 'Irish Sea Moss',
+          size: '60 capsules',
+          category: 'beauty',
+          price: 2900,
+          blobColor: '#4FA894',
+          ringTint: '#C8ECE3',
+          cardTint: '#DFEFEA',
+          img: 'assets/jars/sea-mineral.png',
+          whatItDoes: 'Wild-harvested Atlantic Chondrus crispus sea moss, bladderwrack, and trace kelp minerals to nourish thyroid balance, clear skin, and quiet cellular hydration.',
+          howToTake: 'Take two sea-green capsules each morning with water before or after breakfast. Sustainably harvested from clean cold Atlantic waters.',
+          ingredients: [
+            ['Wild Irish Sea Moss (10:1)', '500 mg'],
+            ['Atlantic Bladderwrack', '150 mg'],
+            ['Natural Iodine (Kelp)', '150 mcg'],
+            ['Burdock Root Extract', '100 mg']
+          ]
+        }
+      ];
+
+      const LIFESTYLE = [
+        {
+          id: 'pedestal',
+          src: 'assets/lifestyle/pedestal.png',
+          alt: 'Merridew Deep Rest glass supplement jar resting on a sunlit travertine pedestal'
+        },
+        {
+          id: 'flatlay',
+          src: 'assets/lifestyle/flatlay.png',
+          alt: 'Botanical capsules, citrus gummies, and matcha greens powder arranged on natural cream linen'
+        },
+        {
+          id: 'hands',
+          src: 'assets/lifestyle/hands.png',
+          alt: 'Hands holding a Merridew Green Ritual glass jar above a sunlit kitchen counter with fresh lemons'
+        }
+      ];
+
+      // ============================================================
+      // STATE
+      // ============================================================
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const START_INDEX = 1; // Citrus Bright
+
+      let activeMode = 'home'; // 'home' | 'product'
+      let currentProductIndex = START_INDEX;
+      let wheelPosition = START_INDEX;
+      let targetWheelPosition = START_INDEX;
+      let isDragging = false;
+      let dragStartX = 0;
+      let dragStartPos = 0;
+      let dragMoved = false;
+      let lastDragX = 0;
+      let lastDragTime = 0;
+      let dragVelocity = 0;
+      let isHoveringCenterJar = false;
+      let isAnyOverlayOpen = false;
+      let isAnimatingTransition = false;
+      let isPurchaseSubscribed = false;
+
+      let bag = [];
+      let autoplayTimer = null;
+      let ringBaseAngle = 0;
+      let lastFrameTime = performance.now();
+      let wheelCooldownUntil = 0;
+
+      // Cursor pill state
+      let cursorTargetX = -200;
+      let cursorTargetY = -200;
+      let cursorCurrentX = -200;
+      let cursorCurrentY = -200;
+      let cursorHoveringTarget = false;
+      const isTouchDevice = () => window.matchMedia('(hover: none), (pointer: coarse)').matches;
+
+      // ============================================================
+      // DOM REFERENCES
+      // ============================================================
+      const body = document.body;
+      const homeHero = document.getElementById('homeHero');
+      const wheelStage = document.getElementById('wheelStage');
+      const ringTextSvg = document.getElementById('ringTextSvg');
+      const heroActiveName = document.getElementById('heroActiveName');
+      const heroActiveSub = document.getElementById('heroActiveSub');
+      const heroOpenPill = document.getElementById('heroOpenPill');
+      const wheelPrevBtn = document.getElementById('wheelPrevBtn');
+      const wheelNextBtn = document.getElementById('wheelNextBtn');
+
+      const productView = document.getElementById('productView');
+      const productHero = document.getElementById('productHero');
+      const productTitleStack = document.getElementById('productTitleStack');
+      const prodTitleLine1 = document.getElementById('prodTitleLine1');
+      const prodTitleLine2 = document.getElementById('prodTitleLine2');
+      const productHeroJarSlot = document.getElementById('productHeroJarSlot');
+      const productHeroJarImg = document.getElementById('productHeroJarImg');
+      const prodMetaSize = document.getElementById('prodMetaSize');
+      const prodWhatItDoes = document.getElementById('prodWhatItDoes');
+      const prodHowToTake = document.getElementById('prodHowToTake');
+      const prodWhatsInside = document.getElementById('prodWhatsInside');
+      const prodPrice = document.getElementById('prodPrice');
+      const optOnceBtn = document.getElementById('optOnceBtn');
+      const optSubBtn = document.getElementById('optSubBtn');
+      const addToBagBtn = document.getElementById('addToBagBtn');
+      const lifestyleGallery = document.getElementById('lifestyleGallery');
+      const othersHeading = document.getElementById('othersHeading');
+      const othersGrid = document.getElementById('othersGrid');
+
+      const bagCountBubble = document.getElementById('bagCountBubble');
+      const cursorPill = document.getElementById('cursorPill');
+
+      const mobileMenu = document.getElementById('mobileMenu');
+      const mobileBurgerBtn = document.getElementById('mobileBurgerBtn');
+      const mobileCloseBtn = document.getElementById('mobileCloseBtn');
+
+      const drawerBackdrop = document.getElementById('drawerBackdrop');
+      const sideDrawer = document.getElementById('sideDrawer');
+      const drawerTitle = document.getElementById('drawerTitle');
+      const drawerBody = document.getElementById('drawerBody');
+      const drawerFoot = document.getElementById('drawerFoot');
+      const drawerCloseBtn = document.getElementById('drawerCloseBtn');
+
+      // ============================================================
+      // BUILD HOME WHEEL JARS & LIFESTYLE GALLERY
+      // ============================================================
+      const jarElements = PRODUCTS.map((product, index) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'wheel-jar';
+        btn.dataset.index = String(index);
+        btn.setAttribute('aria-label', `${product.name} — ${product.subtitle}. Open product`);
+
+        const img = document.createElement('img');
+        img.src = product.img;
+        img.alt = `${product.name} ${product.subtitle} glass supplement jar`;
+        img.draggable = false;
+        btn.appendChild(img);
+
+        btn.addEventListener('mouseenter', () => {
+          if (getCenterIndex() === index) {
+            isHoveringCenterJar = true;
+            cursorHoveringTarget = true;
+            cursorPill.classList.add('is-visible');
+          }
+        });
+
+        btn.addEventListener('mouseleave', () => {
+          isHoveringCenterJar = false;
+          cursorHoveringTarget = false;
+          cursorPill.classList.remove('is-visible');
+        });
+
+        btn.addEventListener('click', (e) => {
+          if (dragMoved || isAnimatingTransition) return;
+          e.stopPropagation();
+          const centerIdx = getCenterIndex();
+          if (index === centerIdx) {
+            openProductFromHome(index, btn);
+          } else {
+            stepToProduct(index);
+          }
+        });
+
+        wheelStage.appendChild(btn);
+        return btn;
+      });
+
+      LIFESTYLE.forEach((item) => {
+        const frame = document.createElement('div');
+        frame.className = 'gallery-frame';
+        const img = document.createElement('img');
+        img.src = item.src;
+        img.alt = item.alt;
+        img.loading = 'lazy';
+        frame.appendChild(img);
+        lifestyleGallery.appendChild(frame);
+      });
+
+      // ============================================================
+      // ARC WHEEL MATH & CONTINUOUS ANIMATION LOOP
+      // ============================================================
+      function mod(n, m) {
+        return ((n % m) + m) % m;
+      }
+
+      function shortestDelta(from, to, len) {
+        let d = mod(to - from, len);
+        if (d > len / 2) d -= len;
+        return d;
+      }
+
+      function getCenterIndex() {
+        return mod(Math.round(targetWheelPosition), PRODUCTS.length);
+      }
+
+      function updateBlobAndMeta(centerIdx) {
+        const p = PRODUCTS[centerIdx];
+        document.documentElement.style.setProperty('--blob-color', p.blobColor);
+        document.documentElement.style.setProperty('--ring-tint', p.ringTint);
+        heroActiveName.textContent = p.name;
+        heroActiveSub.textContent = p.subtitle;
+      }
+
+      function renderWheel() {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const isMobile = vw < 640;
+        const radius = isMobile ? Math.max(520, vw * 1.38) : Math.min(Math.max(820, vw * 0.86), vh * 1.55);
+        const stepDeg = isMobile ? 19.5 : 15.8;
+        const n = PRODUCTS.length;
+        const nearestIdx = mod(Math.round(wheelPosition), n);
+
+        jarElements.forEach((el, idx) => {
+          const offset = shortestDelta(wheelPosition, idx, n);
+          const absOff = Math.abs(offset);
+          const angleDeg = offset * stepDeg;
+          const angleRad = (angleDeg * Math.PI) / 180;
+
+          const x = radius * Math.sin(angleRad);
+          const y = radius * (1 - Math.cos(angleRad));
+
+          // Scale: centre = 1, neighbours (~1) = 0.73, outer (~2) = 0.46
+          let scale = 1;
+          if (absOff <= 1) {
+            scale = 1 - 0.27 * absOff;
+          } else if (absOff <= 2) {
+            scale = 0.73 - 0.27 * (absOff - 1);
+          } else {
+            scale = Math.max(0.24, 0.46 - 0.14 * (absOff - 2));
+          }
+
+          let opacity = 1;
+          if (absOff > 2.35) {
+            opacity = Math.max(0, 1 - (absOff - 2.35) / 0.85);
+          }
+
+          const zIndex = Math.round(40 - absOff * 10);
+          el.style.zIndex = String(zIndex);
+          el.style.opacity = opacity.toFixed(3);
+          el.style.pointerEvents = opacity < 0.08 ? 'none' : 'auto';
+          el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) rotate(${angleDeg.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+
+          el.classList.toggle('is-center', idx === nearestIdx && absOff < 0.35);
+        });
+      }
+
+      // Tweening state for smooth 1.15s cubic in-out autoplay or step
+      let tweenActive = false;
+      let tweenStartPos = START_INDEX;
+      let tweenEndPos = START_INDEX;
+      let tweenStartTime = 0;
+      const TWEEN_DURATION = 1150; // ~1.15s cubic in-out
+
+      function easeInOutCubic(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      function tweenWheelTo(newTarget, duration = TWEEN_DURATION) {
+        if (prefersReducedMotion || duration <= 0) {
+          wheelPosition = newTarget;
+          targetWheelPosition = newTarget;
+          tweenActive = false;
+          updateBlobAndMeta(getCenterIndex());
+          return;
+        }
+        tweenStartPos = wheelPosition;
+        tweenEndPos = newTarget;
+        targetWheelPosition = newTarget;
+        tweenStartTime = performance.now();
+        tweenActive = true;
+        updateBlobAndMeta(getCenterIndex());
+      }
+
+      function stepWheel(delta) {
+        const base = Math.round(targetWheelPosition);
+        tweenWheelTo(base + delta, 850);
+        scheduleAutoplay();
+      }
+
+      function stepToProduct(targetIdx) {
+        const currentNearest = Math.round(wheelPosition);
+        const currentMod = mod(currentNearest, PRODUCTS.length);
+        const delta = shortestDelta(currentMod, targetIdx, PRODUCTS.length);
+        if (delta === 0) {
+          tweenWheelTo(currentNearest, 500);
+        } else {
+          tweenWheelTo(currentNearest + delta, 900);
+        }
+        scheduleAutoplay();
+      }
+
+      function scheduleAutoplay() {
+        clearTimeout(autoplayTimer);
+        if (prefersReducedMotion || activeMode !== 'home') return;
+        // 1.15s tween + ~1.6s pause ≈ 2.75s cadence
+        autoplayTimer = setTimeout(() => {
+          if (
+            activeMode === 'home' &&
+            !isDragging &&
+            !isHoveringCenterJar &&
+            !isAnyOverlayOpen &&
+            !isAnimatingTransition
+          ) {
+            tweenWheelTo(Math.round(targetWheelPosition) + 1, TWEEN_DURATION);
+          }
+          scheduleAutoplay();
+        }, 2750);
+      }
+
+      function tick(now) {
+        const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
+        lastFrameTime = now;
+
+        // 1. Wheel interpolation
+        if (activeMode === 'home' && !isAnimatingTransition) {
+          if (isDragging) {
+            // wheelPosition set directly by pointermove
+          } else if (tweenActive) {
+            const p = Math.min(1, (now - tweenStartTime) / TWEEN_DURATION);
+            wheelPosition = tweenStartPos + (tweenEndPos - tweenStartPos) * easeInOutCubic(p);
+            if (p >= 1) {
+              wheelPosition = tweenEndPos;
+              tweenActive = false;
+            }
+          } else {
+            wheelPosition += (targetWheelPosition - wheelPosition) * 0.16;
+          }
+          renderWheel();
+        }
+
+        // 2. Ring text (~4.5°/s continuous + counter-rotate with wheel position)
+        if (!prefersReducedMotion && activeMode === 'home') {
+          ringBaseAngle = (ringBaseAngle + dt * 4.5) % 360;
+          const totalRingAngle = ringBaseAngle - wheelPosition * 18;
+          ringTextSvg.style.transform = `rotate(${totalRingAngle.toFixed(2)}deg)`;
+        }
+
+        // 3. Cursor pill lerp (0.2)
+        if (cursorHoveringTarget && !isTouchDevice()) {
+          cursorCurrentX += (cursorTargetX - cursorCurrentX) * 0.2;
+          cursorCurrentY += (cursorTargetY - cursorCurrentY) * 0.2;
+          cursorPill.style.transform = `translate3d(${(cursorCurrentX + 14).toFixed(1)}px, ${(cursorCurrentY - 16).toFixed(1)}px, 0)`;
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      // ============================================================
+      // POINTER / WHEEL / KEYBOARD CONTROLS
+      // ============================================================
+      wheelStage.addEventListener('pointerdown', (e) => {
+        if (activeMode !== 'home' || isAnimatingTransition || isAnyOverlayOpen) return;
+        isDragging = true;
+        tweenActive = false;
+        dragMoved = false;
+        dragStartX = e.clientX;
+        dragStartPos = wheelPosition;
+        lastDragX = e.clientX;
+        lastDragTime = performance.now();
+        dragVelocity = 0;
+        wheelStage.classList.add('is-dragging');
+        wheelStage.setPointerCapture(e.pointerId);
+        clearTimeout(autoplayTimer);
+      });
+
+      wheelStage.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - dragStartX;
+        if (Math.abs(dx) > 6) {
+          dragMoved = true;
+        }
+        const pxPerJar = Math.max(150, window.innerWidth * 0.22);
+        wheelPosition = dragStartPos - dx / pxPerJar;
+        targetWheelPosition = wheelPosition;
+        updateBlobAndMeta(getCenterIndex());
+
+        const now = performance.now();
+        const dt = Math.max(1, now - lastDragTime);
+        dragVelocity = (e.clientX - lastDragX) / dt;
+        lastDragX = e.clientX;
+        lastDragTime = now;
+      });
+
+      function endDrag() {
+        if (!isDragging) return;
+        isDragging = false;
+        wheelStage.classList.remove('is-dragging');
+        const momentumJars = Math.max(-1.4, Math.min(1.4, -dragVelocity * 1.1));
+        const snapped = Math.round(wheelPosition + momentumJars);
+        tweenWheelTo(snapped, 650);
+        scheduleAutoplay();
+        setTimeout(() => { dragMoved = false; }, 60);
+      }
+
+      wheelStage.addEventListener('pointerup', endDrag);
+      wheelStage.addEventListener('pointercancel', endDrag);
+
+      wheelStage.addEventListener('wheel', (e) => {
+        if (activeMode !== 'home' || isAnimatingTransition || isAnyOverlayOpen) return;
+        const now = performance.now();
+        if (now < wheelCooldownUntil) return;
+        const primaryDelta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        if (Math.abs(primaryDelta) < 12) return;
+        e.preventDefault();
+        wheelCooldownUntil = now + 380;
+        stepWheel(primaryDelta > 0 ? 1 : -1);
+      }, { passive: false });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (mobileMenu.classList.contains('is-open')) closeMobileMenu();
+          if (sideDrawer.classList.contains('is-open')) closeDrawer();
+          return;
+        }
+        if (activeMode === 'home' && !isAnyOverlayOpen && !isAnimatingTransition) {
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            stepWheel(1);
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            stepWheel(-1);
+          } else if (e.key === 'Enter' && document.activeElement === document.body) {
+            const idx = getCenterIndex();
+            openProductFromHome(idx, jarElements[idx]);
+          }
+        }
+      });
+
+      wheelPrevBtn.addEventListener('click', () => stepWheel(-1));
+      wheelNextBtn.addEventListener('click', () => stepWheel(1));
+      heroOpenPill.addEventListener('click', () => {
+        const idx = getCenterIndex();
+        openProductFromHome(idx, jarElements[idx]);
+      });
+
+      // Global pointer tracking for custom cursor pill
+      window.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch') return;
+        cursorTargetX = e.clientX;
+        cursorTargetY = e.clientY;
+        if (cursorCurrentX < -100) {
+          cursorCurrentX = e.clientX;
+          cursorCurrentY = e.clientY;
+        }
+      }, { passive: true });
+
+      // ============================================================
+      // FLYING JAR CLONE & PRODUCT PAGE TRANSITIONS
+      // ============================================================
+      function flyJarClone(sourceRect, targetRect, imgSrc, onDone) {
+        if (prefersReducedMotion) {
+          onDone();
+          return;
+        }
+
+        const clone = document.createElement('div');
+        clone.className = 'fly-clone';
+        clone.style.left = `${sourceRect.left}px`;
+        clone.style.top = `${sourceRect.top}px`;
+        clone.style.width = `${sourceRect.width}px`;
+        clone.style.height = `${sourceRect.height}px`;
+
+        const img = document.createElement('img');
+        img.src = imgSrc;
+        img.alt = '';
+        clone.appendChild(img);
+        document.body.appendChild(clone);
+
+        const duration = 1050;
+        const start = performance.now();
+
+        function stepFly(now) {
+          const raw = Math.min(1, (now - start) / duration);
+          const t = easeInOutCubic(raw);
+
+          const x = sourceRect.left + (targetRect.left - sourceRect.left) * t;
+          // Slight dip mid-way
+          const dip = Math.sin(raw * Math.PI) * 34;
+          const y = sourceRect.top + (targetRect.top - sourceRect.top) * t + dip;
+          const w = sourceRect.width + (targetRect.width - sourceRect.width) * t;
+          const h = sourceRect.height + (targetRect.height - sourceRect.height) * t;
+          // -6 deg tilt mid-way
+          const rot = Math.sin(raw * Math.PI) * -6;
+
+          clone.style.left = `${x.toFixed(2)}px`;
+          clone.style.top = `${y.toFixed(2)}px`;
+          clone.style.width = `${w.toFixed(2)}px`;
+          clone.style.height = `${h.toFixed(2)}px`;
+          clone.style.transform = `rotate(${rot.toFixed(2)}deg)`;
+
+          if (raw < 1) {
+            requestAnimationFrame(stepFly);
+          } else {
+            clone.remove();
+            onDone();
+          }
+        }
+
+        requestAnimationFrame(stepFly);
+      }
+
+      function populateProductPage(index) {
+        currentProductIndex = index;
+        const p = PRODUCTS[index];
+
+        // Title lines
+        prodTitleLine1.textContent = p.name.toUpperCase();
+        prodTitleLine2.textContent = p.subtitle.toUpperCase();
+        prodMetaSize.textContent = p.size;
+
+        productHeroJarImg.src = p.img;
+        productHeroJarImg.alt = `${p.name} ${p.subtitle} supplement jar`;
+
+        prodWhatItDoes.textContent = p.whatItDoes;
+        prodHowToTake.textContent = p.howToTake;
+        updateDisplayedPrice();
+
+        prodWhatsInside.innerHTML = '';
+        p.ingredients.forEach(([label, amount]) => {
+          const li = document.createElement('li');
+          li.innerHTML = `<span>${label}</span><span>${amount}</span>`;
+          prodWhatsInside.appendChild(li);
+        });
+
+        // Build 7 other rituals grid
+        othersGrid.innerHTML = '';
+        PRODUCTS.forEach((other, idx) => {
+          if (idx === index) return;
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'ritual-card';
+          card.style.background = other.cardTint;
+          card.setAttribute('aria-label', `Explore ${other.name} — ${other.subtitle}`);
+
+          card.innerHTML = `
+            <div class="ritual-card-img-wrap">
+              <img src="${other.img}" alt="${other.name} supplement jar" loading="lazy" />
+            </div>
+            <div class="ritual-card-caption">
+              <div class="ritual-card-name">
+                ${other.name}
+                <span class="ritual-card-sub">${other.subtitle}</span>
+              </div>
+              <span class="ritual-card-price">${formatINR(other.price)}</span>
+            </div>
+          `;
+
+          card.addEventListener('mouseenter', () => {
+            cursorHoveringTarget = true;
+            cursorPill.classList.add('is-visible');
+          });
+          card.addEventListener('mouseleave', () => {
+            cursorHoveringTarget = false;
+            cursorPill.classList.remove('is-visible');
+          });
+          card.addEventListener('click', () => openProductFromCard(idx, card.querySelector('img')));
+
+          othersGrid.appendChild(card);
+        });
+      }
+
+      function updateDisplayedPrice() {
+        const p = PRODUCTS[currentProductIndex];
+        const finalPrice = isPurchaseSubscribed ? Math.round(p.price * 0.85) : p.price;
+        prodPrice.innerHTML = formatINR(finalPrice);
+      }
+
+      optOnceBtn.addEventListener('click', () => {
+        isPurchaseSubscribed = false;
+        optOnceBtn.classList.add('is-selected');
+        optSubBtn.classList.remove('is-selected');
+        updateDisplayedPrice();
+      });
+
+      optSubBtn.addEventListener('click', () => {
+        isPurchaseSubscribed = true;
+        optSubBtn.classList.add('is-selected');
+        optOnceBtn.classList.remove('is-selected');
+        updateDisplayedPrice();
+      });
+
+      function openProductFromHome(index, sourceBtn) {
+        if (isAnimatingTransition) return;
+        isAnimatingTransition = true;
+        clearTimeout(autoplayTimer);
+        cursorHoveringTarget = false;
+        cursorPill.classList.remove('is-visible');
+
+        const sourceImg = sourceBtn.querySelector('img');
+        const sourceRect = sourceImg.getBoundingClientRect();
+
+        // Fade other jars downward 110px + slide blob down
+        homeHero.classList.add('is-opening');
+        jarElements.forEach((el, i) => {
+          if (i === index) {
+            el.style.opacity = '0';
+            el.style.pointerEvents = 'none';
+          } else {
+            el.style.transition = 'transform 0.55s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.45s ease';
+            const currentTransform = el.style.transform || '';
+            el.style.transform = `${currentTransform} translateY(110px)`;
+            el.style.opacity = '0';
+          }
+        });
+
+        // Prepare product page behind the flying clone
+        activeMode = 'product';
+        body.classList.remove('is-home');
+        populateProductPage(index);
+        productView.classList.add('is-active');
+        productView.setAttribute('aria-hidden', 'false');
+        productTitleStack.classList.remove('is-revealed');
+        productHeroJarSlot.classList.remove('is-settled');
+        productHeroJarSlot.style.transform = 'translate3d(-50%, 0, 0) rotate(0deg) scale(1)';
+        othersHeading.classList.remove('is-revealed');
+        window.scrollTo(0, 0);
+
+        const targetRect = productHeroJarSlot.getBoundingClientRect();
+
+        // Trigger title mask rise staggered 90ms
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            productTitleStack.classList.add('is-revealed');
+          });
+        });
+
+        flyJarClone(sourceRect, targetRect, PRODUCTS[index].img, () => {
+          productHeroJarSlot.classList.add('is-settled');
+          homeHero.classList.add('is-hidden');
+          homeHero.classList.remove('is-opening');
+          jarElements.forEach((el) => {
+            el.style.transition = '';
+          });
+          isAnimatingTransition = false;
+          updateScrollJar();
+        });
+      }
+
+      function openProductFromCard(index, sourceImg) {
+        if (isAnimatingTransition) return;
+        isAnimatingTransition = true;
+        cursorHoveringTarget = false;
+        cursorPill.classList.remove('is-visible');
+
+        const sourceRect = sourceImg.getBoundingClientRect();
+        populateProductPage(index);
+        productTitleStack.classList.remove('is-revealed');
+        productHeroJarSlot.classList.remove('is-settled');
+        productHeroJarSlot.style.transform = 'translate3d(-50%, 0, 0) rotate(0deg) scale(1)';
+        othersHeading.classList.remove('is-revealed');
+
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+
+        setTimeout(() => {
+          const targetRect = productHeroJarSlot.getBoundingClientRect();
+          productTitleStack.classList.add('is-revealed');
+
+          flyJarClone(sourceRect, targetRect, PRODUCTS[index].img, () => {
+            productHeroJarSlot.classList.add('is-settled');
+            isAnimatingTransition = false;
+            updateScrollJar();
+          });
+        }, prefersReducedMotion ? 10 : 280);
+      }
+
+      function returnHome() {
+        if (activeMode === 'home' || isAnimatingTransition) return;
+        isAnimatingTransition = true;
+        cursorHoveringTarget = false;
+        cursorPill.classList.remove('is-visible');
+
+        // Align home wheel to current product
+        wheelPosition = currentProductIndex;
+        targetWheelPosition = currentProductIndex;
+        tweenActive = false;
+        updateBlobAndMeta(currentProductIndex);
+
+        productView.style.opacity = '0';
+        setTimeout(() => {
+          productView.classList.remove('is-active');
+          productView.style.opacity = '';
+          productView.setAttribute('aria-hidden', 'true');
+
+          activeMode = 'home';
+          body.classList.add('is-home');
+          window.scrollTo(0, 0);
+
+          homeHero.classList.remove('is-hidden');
+          renderWheel();
+
+          // Stagger jars rising back in by distance from centre
+          if (!prefersReducedMotion) {
+            jarElements.forEach((el, idx) => {
+              const dist = Math.abs(shortestDelta(currentProductIndex, idx, PRODUCTS.length));
+              const targetTransform = el.style.transform;
+              const targetOpacity = el.style.opacity;
+              el.style.transition = 'none';
+              el.style.transform = `${targetTransform} translateY(90px)`;
+              el.style.opacity = '0';
+
+              requestAnimationFrame(() => {
+                setTimeout(() => {
+                  el.style.transition = 'transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.55s ease';
+                  el.style.transform = targetTransform;
+                  el.style.opacity = targetOpacity;
+                }, dist * 70);
+              });
+            });
+
+            setTimeout(() => {
+              jarElements.forEach((el) => { el.style.transition = ''; });
+              isAnimatingTransition = false;
+              scheduleAutoplay();
+            }, 720);
+          } else {
+            isAnimatingTransition = false;
+          }
+        }, prefersReducedMotion ? 10 : 280);
+      }
+
+      document.getElementById('logoHomeBtn').addEventListener('click', returnHome);
+      document.getElementById('backHomeBtn').addEventListener('click', returnHome);
+
+      // ============================================================
+      // SCROLL JAR PARALLAX & OTHERS HEADING REVEAL
+      // ============================================================
+      function updateScrollJar() {
+        if (activeMode !== 'product' || isAnimatingTransition) return;
+        const heroTop = productHero.offsetTop;
+        const travel = productHero.offsetHeight - window.innerHeight;
+        if (travel <= 0) return;
+
+        const progress = Math.max(0, Math.min(1, (window.scrollY - heroTop) / travel));
+        if (prefersReducedMotion) {
+          productHeroJarSlot.style.transform = 'translate3d(-50%, 0, 0)';
+          return;
+        }
+        // Raises jar ~50vh up over the title, tilts to -15deg, scales to 1.12
+        const liftVh = -50 * progress;
+        const tilt = -15 * progress;
+        const scale = 1 + 0.12 * progress;
+        productHeroJarSlot.style.transform = `translate3d(-50%, ${liftVh.toFixed(2)}vh, 0) rotate(${tilt.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+      }
+
+      window.addEventListener('scroll', () => {
+        if (activeMode === 'product') {
+          requestAnimationFrame(updateScrollJar);
+        }
+      }, { passive: true });
+
+      const othersObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            othersHeading.classList.add('is-revealed');
+          }
+        });
+      }, { threshold: 0.4 });
+      othersObserver.observe(othersHeading);
+
+      // ============================================================
+      // BAG & DRAWERS & NAVIGATION
+      // ============================================================
+      function addToBag(product, subscribed = false) {
+        const key = `${product.id}-${subscribed ? 'sub' : 'once'}`;
+        const unitPrice = subscribed ? Math.round(product.price * 0.85) : product.price;
+        const existing = bag.find((item) => item.key === key);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          bag.push({
+            key,
+            product,
+            subscribed,
+            unitPrice,
+            qty: 1
+          });
+        }
+        updateBagBadge();
+        openBagDrawer();
+      }
+
+      function updateBagBadge() {
+        const count = bag.reduce((sum, item) => sum + item.qty, 0);
+        bagCountBubble.textContent = String(count);
+        bagCountBubble.classList.remove('bump');
+        void bagCountBubble.offsetWidth;
+        bagCountBubble.classList.add('bump');
+      }
+
+      addToBagBtn.addEventListener('click', () => {
+        addToBag(PRODUCTS[currentProductIndex], isPurchaseSubscribed);
+      });
+
+      function openDrawer(title, bodyHtml, footHtml = '') {
+        drawerTitle.textContent = title;
+        drawerBody.innerHTML = bodyHtml;
+        if (footHtml) {
+          drawerFoot.innerHTML = footHtml;
+          drawerFoot.style.display = 'block';
+        } else {
+          drawerFoot.innerHTML = '';
+          drawerFoot.style.display = 'none';
+        }
+        drawerBackdrop.classList.add('is-open');
+        sideDrawer.classList.add('is-open');
+        sideDrawer.setAttribute('aria-hidden', 'false');
+        body.classList.add('is-drawer-open');
+        isAnyOverlayOpen = true;
+      }
+
+      function closeDrawer() {
+        drawerBackdrop.classList.remove('is-open');
+        sideDrawer.classList.remove('is-open');
+        sideDrawer.setAttribute('aria-hidden', 'true');
+        body.classList.remove('is-drawer-open');
+        isAnyOverlayOpen = false;
+        scheduleAutoplay();
+      }
+
+      drawerCloseBtn.addEventListener('click', closeDrawer);
+      drawerBackdrop.addEventListener('click', closeDrawer);
+
+      function openBagDrawer() {
+        if (bag.length === 0) {
+          openDrawer(
+            'Your Bag',
+            `<p style="color: var(--muted); padding: 24px 0;">Your bag is currently empty. Choose a daily ritual to begin.</p>
+             <button class="btn-red-pill" id="browseFromEmptyBag" type="button">Browse all rituals</button>`
+          );
+          document.getElementById('browseFromEmptyBag')?.addEventListener('click', () => {
+            closeDrawer();
+            openShopAllDrawer();
+          });
+          return;
+        }
+
+        const subtotal = bag.reduce((s, item) => s + item.unitPrice * item.qty, 0);
+        const freeShipRemaining = Math.max(0, 3000 - subtotal);
+
+        const itemsHtml = bag.map((item, idx) => `
+          <div class="bag-item">
+            <div class="bag-item-thumb" style="background: ${item.product.cardTint};">
+              <img src="${item.product.img}" alt="${item.product.name}" />
+            </div>
+            <div>
+              <div style="font-family: var(--font-serif); font-size: 1.25rem; line-height: 1.05;">${item.product.name}</div>
+              <div style="font-size: 12px; color: var(--muted);">${item.product.size}${item.subscribed ? ' · Subscribe (−15%)' : ''}</div>
+              <div class="qty-stepper">
+                <button type="button" data-qty-delta="-1" data-bag-idx="${idx}" aria-label="Decrease quantity">&minus;</button>
+                <span>${item.qty}</span>
+                <button type="button" data-qty-delta="1" data-bag-idx="${idx}" aria-label="Increase quantity">+</button>
+              </div>
+            </div>
+            <div style="font-weight: 600; font-size: 13.5px;">${formatINR(item.unitPrice * item.qty)}</div>
+          </div>
+        `).join('');
+
+        const deliveryNote = freeShipRemaining > 0
+          ? `Add ${formatINR(freeShipRemaining)} more for free delivery.`
+          : `You have unlocked complimentary delivery.`;
+
+        const footHtml = `
+          <p style="font-size: 12px; color: var(--muted); margin-bottom: 10px;">${deliveryNote}</p>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px;">
+            <span style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em;">Subtotal</span>
+            <span style="font-family: var(--font-serif); font-size: 1.7rem;">${formatINR(subtotal)}</span>
+          </div>
+          <button class="btn-red-pill" id="checkoutDemoBtn" style="width: 100%; justify-content: center;" type="button">Continue to checkout</button>
+          <p id="checkoutNote" style="font-size: 12px; color: var(--red-type); margin-top: 8px; text-align: center;"></p>
+        `;
+
+        openDrawer('Your Bag', itemsHtml, footHtml);
+
+        drawerBody.querySelectorAll('[data-qty-delta]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.bagIdx);
+            const delta = Number(btn.dataset.qtyDelta);
+            bag[idx].qty += delta;
+            if (bag[idx].qty <= 0) bag.splice(idx, 1);
+            updateBagBadge();
+            openBagDrawer();
+          });
+        });
+
+        document.getElementById('checkoutDemoBtn')?.addEventListener('click', () => {
+          const note = document.getElementById('checkoutNote');
+          if (note) note.textContent = 'Prepared in Frome, Somerset — demo checkout complete.';
+        });
+      }
+
+      document.getElementById('bagOpenBtn').addEventListener('click', openBagDrawer);
+
+      function openShopAllDrawer(filterCategory = null) {
+        const filtered = filterCategory
+          ? PRODUCTS.map((p, i) => ({ p, i })).filter(({ p }) => p.category === filterCategory)
+          : PRODUCTS.map((p, i) => ({ p, i }));
+
+        const titleMap = {
+          'sleep-calm': 'Sleep & calm',
+          'immunity': 'Immunity',
+          'beauty': 'Beauty'
+        };
+
+        const listHtml = filtered.map(({ p, i }) => `
+          <button type="button" class="search-result-row" data-jump-idx="${i}">
+            <img src="${p.img}" alt="${p.name}" />
+            <div>
+              <div style="font-family: var(--font-serif); font-size: 1.3rem; line-height: 1.05;">${p.name}</div>
+              <div style="font-size: 12px; color: var(--muted);">${p.subtitle} &middot; ${p.size}</div>
+            </div>
+            <span style="font-weight: 600; font-size: 13px;">${formatINR(p.price)}</span>
+          </button>
+        `).join('');
+
+        openDrawer(titleMap[filterCategory] || 'All eight rituals', listHtml);
+        drawerBody.querySelectorAll('[data-jump-idx]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.jumpIdx);
+            closeDrawer();
+            jumpToProduct(idx);
+          });
+        });
+      }
+
+      function jumpToProduct(idx) {
+        if (activeMode === 'home') {
+          stepToProduct(idx);
+        } else {
+          openProductFromCard(idx, productHeroJarImg);
+        }
+      }
+
+      function openSearchDrawer() {
+        openDrawer(
+          'Search rituals',
+          `<input class="search-input" id="drawerSearchInput" type="search" placeholder="Search magnesium, vitamin C, collagen, sleep..." />
+           <div id="searchResultsList"></div>`
+        );
+
+        const input = document.getElementById('drawerSearchInput');
+        const list = document.getElementById('searchResultsList');
+
+        function renderResults(q) {
+          const term = q.trim().toLowerCase();
+          const matches = PRODUCTS.map((p, i) => ({ p, i })).filter(({ p }) =>
+            !term ||
+            p.name.toLowerCase().includes(term) ||
+            p.subtitle.toLowerCase().includes(term) ||
+            p.whatItDoes.toLowerCase().includes(term)
+          );
+          list.innerHTML = matches.length
+            ? matches.map(({ p, i }) => `
+                <button type="button" class="search-result-row" data-search-idx="${i}">
+                  <img src="${p.img}" alt="${p.name}" />
+                  <div>
+                    <div style="font-family: var(--font-serif); font-size: 1.25rem;">${p.name}</div>
+                    <div style="font-size: 12px; color: var(--muted);">${p.subtitle}</div>
+                  </div>
+                  <span style="font-weight: 600; font-size: 13px;">${formatINR(p.price)}</span>
+                </button>`).join('')
+            : `<p style="color: var(--muted); font-size: 13px;">No rituals found for &ldquo;${term}&rdquo;.</p>`;
+
+          list.querySelectorAll('[data-search-idx]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const idx = Number(btn.dataset.searchIdx);
+              closeDrawer();
+              jumpToProduct(idx);
+            });
+          });
+        }
+
+        renderResults('');
+        input.focus();
+        input.addEventListener('input', () => renderResults(input.value));
+      }
+
+      document.getElementById('searchOpenBtn').addEventListener('click', openSearchDrawer);
+
+      document.getElementById('accountOpenBtn').addEventListener('click', () => {
+        openDrawer(
+          'Your Ritual Account',
+          `<p style="line-height: 1.65; margin-bottom: 18px;">Sign in to pause, swap, or reschedule your Somerset monthly refills with 15% subscriber savings.</p>
+           <input class="search-input" type="email" placeholder="Email address" />
+           <button class="btn-red-pill" id="magicLinkBtn" type="button" style="width: 100%; justify-content: center;">Send sign-in link</button>
+           <p id="magicLinkMsg" style="font-size: 12.5px; color: var(--red-type); margin-top: 10px;"></p>`
+        );
+        document.getElementById('magicLinkBtn')?.addEventListener('click', () => {
+          document.getElementById('magicLinkMsg').textContent = 'Check your inbox for a one-click sign-in link.';
+        });
+      });
+
+      function openStoryDrawer() {
+        openDrawer(
+          'Made slowly in Somerset',
+          `<p style="font-family: var(--font-serif); font-size: 1.65rem; line-height: 1.2; color: var(--red-type); margin-bottom: 16px;">
+             Small-batch apothecary rituals bottled in reusable apothecary glass on Catherine Hill, Frome.
+           </p>
+           <p style="line-height: 1.68; margin-bottom: 14px;">
+             Merridew Wellness began with a simple kitchen-table wish: daily supplements that feel calm, honest and tactile enough to leave out beside the kettle rather than tucked behind a bathroom mirror.
+           </p>
+           <p style="line-height: 1.68; color: var(--muted);">
+             Every jar is formulated in small runs with bioavailable minerals, whole botanical extracts, and recyclable aluminium lids—never bulking agents, artificial dyes, or noisy claims.
+           </p>`
+        );
+      }
+
+      function handleNavAction(action) {
+        if (mobileMenu.classList.contains('is-open')) closeMobileMenu();
+        if (action === 'shop-all') {
+          openShopAllDrawer(null);
+        } else if (action === 'sleep-calm' || action === 'immunity' || action === 'beauty') {
+          if (activeMode === 'home') {
+            const firstIdx = PRODUCTS.findIndex((p) => p.category === action);
+            if (firstIdx !== -1) stepToProduct(firstIdx);
+          } else {
+            openShopAllDrawer(action);
+          }
+        } else if (action === 'our-story') {
+          openStoryDrawer();
+        }
+      }
+
+      document.querySelectorAll('[data-nav]').forEach((el) => {
+        el.addEventListener('click', () => handleNavAction(el.dataset.nav));
+      });
+
+      // Mobile menu
+      function openMobileMenu() {
+        mobileMenu.classList.add('is-open');
+        mobileMenu.setAttribute('aria-hidden', 'false');
+        mobileBurgerBtn.setAttribute('aria-expanded', 'true');
+        isAnyOverlayOpen = true;
+      }
+
+      function closeMobileMenu() {
+        mobileMenu.classList.remove('is-open');
+        mobileMenu.setAttribute('aria-hidden', 'true');
+        mobileBurgerBtn.setAttribute('aria-expanded', 'false');
+        isAnyOverlayOpen = false;
+        scheduleAutoplay();
+      }
+
+      mobileBurgerBtn.addEventListener('click', openMobileMenu);
+      mobileCloseBtn.addEventListener('click', closeMobileMenu);
+
+      // Newsletter form
+      document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('newsletterEmail').value.trim();
+        if (!email) return;
+        document.getElementById('newsletterStatus').textContent = `Thank you — welcome notes are on their way to ${email}.`;
+        e.target.reset();
+      });
+
+      // Resize handler
+      window.addEventListener('resize', () => {
+        if (activeMode === 'home') renderWheel();
+      });
+
+      // ============================================================
+      // BOOTSTRAP
+      // ============================================================
+      updateBlobAndMeta(START_INDEX);
+      renderWheel();
+      scheduleAutoplay();
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>
