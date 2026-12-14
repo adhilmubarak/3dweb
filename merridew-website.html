@@ -1113,12 +1113,28 @@
     .footer-base {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px 24px;
-      padding-top: 20px;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding-top: 22px;
       border-top: 1px solid rgba(251, 234, 220, 0.2);
-      font-size: 12px;
-      color: rgba(251, 234, 220, 0.78);
+      font-size: 13px;
+      color: var(--footer-cream);
+    }
+
+    .vybex-credit {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .vybex-logo-img {
+      height: 15px;
+      width: auto;
+      display: inline-block;
+      vertical-align: middle;
+      transform: translateY(-1px);
     }
 
     /* ============================================================
@@ -1579,8 +1595,11 @@
         </div>
 
         <div class="footer-base">
-          <span>&copy; 2026 Merridew Wellness Ltd &middot; Made slowly in Frome, Somerset, UK.</span>
-          <span>Food supplements should not replace a varied, balanced diet and healthy lifestyle.</span>
+          <span class="vybex-credit">
+            Created with love
+            <img class="vybex-logo-img" src="assets/vybex-logo.png" alt="Vybex" />
+            <span aria-hidden="true">&#10084;&#65039;</span>
+          </span>
         </div>
       </div>
     </footer>
